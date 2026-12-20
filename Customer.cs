@@ -9,15 +9,6 @@ namespace GroceryDeliverySystem
 {
     internal class Customer
     {
-        //        الخصائص:
-        //- Id
-        //- Name
-        //- Phone
-        //- Address
-        //المطلوب:
-        //- إنشاء عميل جديد.
-        //- عرض بيانات العميل.
-        //- منع إدخال اسم فارغ.
         private int _id;
         private string _name;
         private string _phone;

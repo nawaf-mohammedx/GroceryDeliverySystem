@@ -74,14 +74,6 @@ namespace GroceryDeliverySystem
 
 
 
-        //        - عرض بيانات المنتج.
-        //- زيادة كمية المنتج.
-        //- تقليل كمية المنتج.
-        //- تعديل السعر.
-
-        //View product details.Increase product quantity.Decrease product quantity.Adjust price.
-
-
         public void ViewProductDetails()
         {
             Console.WriteLine($"Product ID: {Id}, Name: {Name}, Price: {Price}, Quantity: {Quantity}");

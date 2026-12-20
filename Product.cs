@@ -82,5 +82,33 @@ namespace GroceryDeliverySystem
         //View product details.Increase product quantity.Decrease product quantity.Adjust price.
 
 
+        public void ViewProductDetails()
+        {
+            Console.WriteLine($"Product ID: {Id}, Name: {Name}, Price: {Price}, Quantity: {Quantity}");
+        }
+
+        public void IncreaseQuantity(int amount)
+        {
+            if (amount > 0)
+            {
+                Quantity += amount;
+            }
+        }
+
+        public void DecreaseQuantity(int amount)
+        {
+            if (amount > 0 && Quantity - amount >= 0)
+            {
+                Quantity -= amount;
+            }
+        }
+
+        public void AdjustPrice(int newPrice)
+        {
+            if (newPrice >= 0)
+            {
+                Price = newPrice;
+            }
+        }
     }
 }

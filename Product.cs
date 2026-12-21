@@ -55,13 +55,13 @@ namespace GroceryDeliverySystem
             private set { _id = value; }
         }
 
-        public Product()
-        {
-            _name = "Default Product";
-            _price = 0;
-            _quantity = 0;
-            _id = 0;
-        }
+        //public Product()
+        //{
+        //    _name = "Default Product";
+        //    _price = 0;
+        //    _quantity = 0;
+        //    _id = 0;
+        //}
 
         public Product(string name, int price, int id, int quantity )
         {
@@ -118,11 +118,11 @@ namespace GroceryDeliverySystem
         }
 
 
-        public void AddProduct(Product product)
-        {
-             List<Product> products = new List<Product>();
-            products.Add(product);
-        }
+        //public void AddProduct(Product product)
+        //{
+        //     List<Product> products = new List<Product>();
+        //    products.Add(product);
+        //}
 
 
     }

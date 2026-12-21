@@ -26,11 +26,12 @@ namespace GroceryDeliverySystem
             get { return _id; }
             private set { _id = value; }
         }
-        public string Name { 
+        public string Name
+        {
             get { return _name; }
             set
             {
-               check(nameof(Name), value);
+                check(nameof(Name), value);
                 _name = value;
             }
         }
@@ -39,7 +40,7 @@ namespace GroceryDeliverySystem
             get { return _phone; }
             set
             {
-               check(nameof(Phone), value);
+                check(nameof(Phone), value);
                 _phone = value;
             }
         }
@@ -48,9 +49,19 @@ namespace GroceryDeliverySystem
             get { return _address; }
             set
             {
-               check(nameof(Address), value);
+                check(nameof(Address), value);
                 _address = value;
             }
+
+
+
         }
+        public Customer(int id, string name, string phone, string address)
+        {
+            Id = id;
+            Name = name;
+            Phone = phone;
+            Address = address;
+        }   
     }
 }

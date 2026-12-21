@@ -65,26 +65,27 @@ namespace GroceryDeliverySystem
                 Items.Remove(itemToRemove);
             }
         }
-        public void OrderView( )
+        public void OrderView()
         {
-
             Console.WriteLine("========== Order Details ==========");
 
             Console.WriteLine($"Customer: {Customer.Name}");
 
             Console.WriteLine("-----------------------------------");
 
-            foreach (OrderItem item in Items)
+            for (int i = 0; i < Items.Count; i++)
             {
+                OrderItem item = Items[i];
+
                 Console.WriteLine($"Product: {item.Product.Name}");
                 Console.WriteLine($"Quantity: {item.Quantity}");
-                Console.WriteLine($"Unit Price: {item.UnitPrice}");
-                Console.WriteLine($"Total: {item.Total}");
+                Console.WriteLine($"Unit Price: {item.UnitPrice:0.##}");
+                Console.WriteLine($"Total: {item.Total:0.##}");
 
                 Console.WriteLine("-----------------------------------");
             }
 
-            Console.WriteLine($"Order Total: {TotalAmount}");
+            Console.WriteLine($"Order Total: {TotalAmount:0.##}");
             Console.WriteLine("===================================");
 
         }

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace GroceryDeliverySystem
 {
-    internal class Order
+    internal class Order : IDiscount
     {
         private  int _id;
         private Customer _customer;
@@ -65,12 +65,48 @@ namespace GroceryDeliverySystem
                 Items.Remove(itemToRemove);
             }
         }
+        public void OrderView( )
+        {
 
+            Console.WriteLine("========== Order Details ==========");
+
+            Console.WriteLine($"Customer: {Customer.Name}");
+
+            Console.WriteLine("-----------------------------------");
+
+            foreach (OrderItem item in Items)
+            {
+                Console.WriteLine($"Product: {item.Product.Name}");
+                Console.WriteLine($"Quantity: {item.Quantity}");
+                Console.WriteLine($"Unit Price: {item.UnitPrice}");
+                Console.WriteLine($"Total: {item.Total}");
+
+                Console.WriteLine("-----------------------------------");
+            }
+
+            Console.WriteLine($"Order Total: {TotalAmount}");
+            Console.WriteLine("===================================");
+
+        }
         public void TotalAmountCalculation()
         {
             decimal total = TotalAmount;
             Console.WriteLine($"Total Amount: {total}");
 
+        }
+
+        public string Name => "Order Discount";
+        public string Description => "Applies a discount to the total order amount.";
+        public decimal ApplyDiscount(decimal totalAmount)
+        {
+            if (totalAmount > 100)
+            {
+                return totalAmount * 0.9m; // 10% discount
+            }
+            else
+            {
+                return totalAmount; // No discount
+            }
         }
 
     }

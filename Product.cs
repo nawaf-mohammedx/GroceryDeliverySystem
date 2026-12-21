@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace GroceryDeliverySystem
 {
-    internal class Product
+    internal class Product : IDiscount
     {
         private string _name;
         private int _price;
@@ -63,8 +63,7 @@ namespace GroceryDeliverySystem
             _id = 0;
         }
 
-        // Fix: Move 'quantity' to the end and make it optional.
-        public Product(string name, int price, int id, int quantity = 0)
+        public Product(string name, int price, int id, int quantity )
         {
             Name = name;
             Price = price;
@@ -102,5 +101,29 @@ namespace GroceryDeliverySystem
                 Price = newPrice;
             }
         }
+
+        public string Description
+        {
+            get { return $"Product: {Name}, Price: {Price}, Quantity: {Quantity}"; }
+        }
+
+        public decimal ApplyDiscount(decimal totalAmount)
+        {
+            // Example discount logic: 10% off if total amount exceeds $100
+            if (totalAmount > 100)
+            {
+                return totalAmount * 0.9m; // Apply 10% discount
+            }
+            return totalAmount;
+        }
+
+
+        public void AddProduct(Product product)
+        {
+             List<Product> products = new List<Product>();
+            products.Add(product);
+        }
+
+
     }
 }

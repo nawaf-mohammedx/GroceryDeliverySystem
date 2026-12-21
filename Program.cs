@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 
 namespace GroceryDeliverySystem
 {
@@ -10,11 +9,12 @@ namespace GroceryDeliverySystem
             Customer customer = new Customer(
                 1, "John Doe", "123-456-7890", "123 Main St"
             );
+            ProductManager manager = new ProductManager();
 
-            Product product = new Product();
-            product.AddProduct(
-                new Product("milk", 500, 1, 10)
-            );
+            manager.AddProduct(new Product("Milk", 500, 1, 10));
+            manager.AddProduct(new Product("Bread", 200, 2, 20));
+            manager.AddProduct(new Product("Rice", 1000, 3, 15));
+
 
             Order order = null;
 
@@ -40,7 +40,7 @@ namespace GroceryDeliverySystem
                     case "1":
 
                         order = new Order(customer);
-
+                        order.OrderView();
                         Console.WriteLine("Order created successfully.");
 
                         break;
@@ -53,9 +53,26 @@ namespace GroceryDeliverySystem
                             break;
                         }
 
+                        Console.Write("Enter product ID: ");
+                        string productInput = Console.ReadLine();
+
+                        if (!int.TryParse(productInput, out int productId))
+                        {
+                            Console.WriteLine("Invalid product ID.");
+                            break;
+                        }
+
+                        Product product = manager.GetProductById(productId);
+
+                        if (product == null)
+                        {
+                            Console.WriteLine("Product not found.");
+                            break;
+                        }
+
                         order.AddItem(product, 2);
 
-                        Console.WriteLine("Item added successfully.");
+                        Console.WriteLine($"{product.Name} added successfully.");
 
                         break;
 
@@ -67,9 +84,26 @@ namespace GroceryDeliverySystem
                             break;
                         }
 
-                        order.RemoveItem(product);
+                        Console.Write("Enter product ID to remove: ");
+                        string removeProductInput = Console.ReadLine();
 
-                        Console.WriteLine("Item removed.");
+                        if (!int.TryParse(removeProductInput, out int removeProductId))
+                        {
+                            Console.WriteLine("Invalid product ID.");
+                            break;
+                        }
+
+                        Product productToRemove = manager.GetProductById(removeProductId);
+
+                        if (productToRemove == null)
+                        {
+                            Console.WriteLine("Product not found.");
+                            break;
+                        }
+
+                        order.RemoveItem(productToRemove);
+
+                        Console.WriteLine($"{productToRemove.Name} removed successfully.");
 
                         break;
 

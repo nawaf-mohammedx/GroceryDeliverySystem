@@ -1,6 +1,5 @@
-﻿using System;
-using System.Xml.Linq;
-
+﻿
+using System;
 
 namespace GroceryDeliverySystem
 {
@@ -8,51 +7,132 @@ namespace GroceryDeliverySystem
     {
         static void Main(string[] args)
         {
+            Customer customer = new Customer(
+                1, "John Doe", "123-456-7890", "123 Main St"
+            );
+
             Product product = new Product();
-            Console.WriteLine(product.Price);
-            product.Name = "Milk";
-            product.Price = 5;
+            product.AddProduct(
+                new Product("milk", 500, 1, 10)
+            );
 
-            Product product2 = new Product();
-            product2.Name = "Bread";
-            product2.Price = 3;
-            Console.WriteLine("product: name="+product2.Name+" price "+product2.Price);
-            Console.WriteLine("product: name="+product.Name+" price "+product.Price);
-            Console.WriteLine("sum of prices: "+(product.Price+product2.Price));
+            Order order = null;
 
+            bool exit = false;
 
+            while (!exit)
+            {
+                Console.WriteLine("\n===== Grocery Store =====");
+                Console.WriteLine("1. Create Order");
+                Console.WriteLine("2. Add Item to Order");
+                Console.WriteLine("3. Remove Item from Order");
+                Console.WriteLine("4. View Order");
+                Console.WriteLine("5. View Order Total");
+                Console.WriteLine("6. Apply Discount");
+                Console.WriteLine("7. Exit");
 
-            Product product3 = product;
+                Console.Write("Select an option: ");
 
-            product3.Name = "Juice";
+                string input = Console.ReadLine();
 
-            Console.WriteLine(product.Name);
-            Product product4 = new Product();
-            product4= product3;
-            product4.Name ="Orange";
+                switch (input)
+                {
+                    case "1":
 
-            Console.WriteLine(product.Name);
-            Console.WriteLine(product3.Name);
-            Console.WriteLine(product4.Name);
+                        order = new Order(customer);
 
-            //{
-            //1.أنشئ product3 واجعله يشير إلى product.
-            //2.غيّر اسم product3 إلى Juice.
-            //3.اطبع product.Name.
-            //4.أنشئ كائنًا جديدًا واجعله يشير إليه product3.
-            //5.غيّر اسمه إلى Orange.
-            //6.اطبع product.Name وproduct3.Name.}
-            product.Price = 50;
-            product.Price = -20;
+                        Console.WriteLine("Order created successfully.");
 
-            Console.WriteLine(product.Price);
+                        break;
 
-            product.Name = "Milk";
-            product.Name = "   ";
+                    case "2":
 
-            Console.WriteLine(product.Name);
+                        if (order == null)
+                        {
+                            Console.WriteLine("Create an order first.");
+                            break;
+                        }
 
+                        order.AddItem(product, 2);
 
+                        Console.WriteLine("Item added successfully.");
+
+                        break;
+
+                    case "3":
+
+                        if (order == null)
+                        {
+                            Console.WriteLine("Create an order first.");
+                            break;
+                        }
+
+                        order.RemoveItem(product);
+
+                        Console.WriteLine("Item removed.");
+
+                        break;
+
+                    case "4":
+
+                        if (order == null)
+                        {
+                            Console.WriteLine("Create an order first.");
+                            break;
+                        }
+
+                        order.OrderView();
+
+                        break;
+
+                    case "5":
+
+                        if (order == null)
+                        {
+                            Console.WriteLine("Create an order first.");
+                            break;
+                        }
+
+                        order.TotalAmountCalculation();
+
+                        break;
+
+                    case "6":
+
+                        if (order == null)
+                        {
+                            Console.WriteLine("Create an order first.");
+                            break;
+                        }
+
+                        decimal discountedTotal =
+                            order.ApplyDiscount(order.TotalAmount);
+
+                        Console.WriteLine(
+                            $"Original Total: {order.TotalAmount}"
+                        );
+
+                        Console.WriteLine(
+                            $"Discounted Total: {discountedTotal}"
+                        );
+
+                        break;
+
+                    case "7":
+
+                        exit = true;
+
+                        Console.WriteLine("Goodbye!");
+
+                        break;
+
+                    default:
+
+                        Console.WriteLine("Invalid option.");
+
+                        break;
+                }
+            }
         }
     }
 }

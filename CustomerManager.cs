@@ -39,12 +39,32 @@ namespace GroceryDeliverySystem
             {
                 if (item.Id == id)
                 {
-                    Console.WriteLine($"ID: {item.Id}, Name: {item.Name}, Phone: {item.Phone}, Address: {item.Address}");
+                    Console.WriteLine(
+    $"Customer found: ID = {item.Id}, Name = {item.Name}, " +
+    $"Phone = {item.Phone}, Address = {item.Address}"
+);
                 }
                 
             }
 
 
         }
+        
+        public void UpdateCustomer(int id)
+        {
+            Customer customer = GetCustomerById(id);
+
+            if (customer == null)
+            {
+                Console.WriteLine($"No customer was found with ID {id}.");
+                return;
+            }
+
+            Console.WriteLine(
+    $"Customer details: ID = {customer.Id}, Name = {customer.Name}, " +
+    $"Phone = {customer.Phone}, Address = {customer.Address}"
+);
+        }
     }
+
 }

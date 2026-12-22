@@ -31,5 +31,20 @@ namespace GroceryDeliverySystem
             return _customers.FirstOrDefault(c => c.Id == id);
 
         }
+
+        public void ViewCustomer(int id) {
+
+
+            foreach (var item in _customers)
+            {
+                if (item.Id == id)
+                {
+                    Console.WriteLine($"ID: {item.Id}, Name: {item.Name}, Phone: {item.Phone}, Address: {item.Address}");
+                }
+                
+            }
+
+
+        }
     }
 }

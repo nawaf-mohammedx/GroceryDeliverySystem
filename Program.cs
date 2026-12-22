@@ -6,9 +6,12 @@ namespace GroceryDeliverySystem
     {
         static void Main(string[] args)
         {
-            Customer customer = new Customer(
-                1, "John Doe", "123-456-7890", "123 Main St"
-            );
+            CustomerManager customerManager = new CustomerManager( );
+            customerManager.AddCustomer(new Customer(1, "John Doe", "123-456-7890", "123 Main St"));
+            customerManager.AddCustomer(new Customer(2, "Jane Smith", "987-654-3210", "456 Elm St"));
+            customerManager.AddCustomer(new Customer(3, "Alice Johnson", "555-123-4567", "789 Oak St"));
+
+            Customer customer = new Customer();
             ProductManager manager = new ProductManager();
 
             manager.AddProduct(new Product("Milk", 500, 1, 10));

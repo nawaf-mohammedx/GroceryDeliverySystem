@@ -63,5 +63,10 @@ namespace GroceryDeliverySystem
             Phone = phone;
             Address = address;
         }   
+        public Customer()
+        {
+           
+
+        }
     }
 }

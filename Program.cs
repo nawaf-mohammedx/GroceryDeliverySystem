@@ -32,7 +32,9 @@ namespace GroceryDeliverySystem
                 Console.WriteLine("4. View Order");
                 Console.WriteLine("5. View Order Total");
                 Console.WriteLine("6. Apply Discount");
-                Console.WriteLine("7. Exit");
+                Console.WriteLine("7. Create Customer");
+                Console.WriteLine("8. View Customer");
+                Console.WriteLine("9. Exit");
 
                 Console.Write("Select an option: ");
 
@@ -156,6 +158,40 @@ namespace GroceryDeliverySystem
                         break;
 
                     case "7":
+                        Console.WriteLine("create an customer.");
+                        Console.Write("id number: ");
+                        string idInput = Console.ReadLine();
+                        int id;
+                        if (!int.TryParse(idInput, out id))
+                        {
+                            Console.WriteLine("Invalid id number.");
+                            break;
+                        }
+                        Console.Write("name: ");
+                        string name = Console.ReadLine();
+                        Console.Write("phone: ");
+                        string phone = Console.ReadLine();
+                        Console.Write("adders: ");
+                        string address = Console.ReadLine();
+                        customerManager.AddCustomer(new Customer(id, name, phone, address));
+                        Console.WriteLine("Customer added successfully.");
+                        break;
+                    case "8":
+
+                        Console.Write("Enter customer ID to view: ");
+                        string viewCustomerInput = Console.ReadLine();
+
+                        if (!int.TryParse(viewCustomerInput, out int viewCustomerId))
+                        {
+                            Console.WriteLine("Invalid customer ID.");
+                            break;
+                        }
+
+                        customerManager.ViewCustomer(viewCustomerId);
+
+                        break;
+
+                    case "9":
 
                         exit = true;
 

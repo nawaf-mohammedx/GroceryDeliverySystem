@@ -25,45 +25,42 @@ namespace GroceryDeliverySystem
 
             while (!exit)
             {
-                Console.WriteLine("\n===== Grocery Store =====");
-                Console.WriteLine("1. Create Order");
-                Console.WriteLine("2. Add Item to Order");
-                Console.WriteLine("3. Remove Item from Order");
-                Console.WriteLine("4. View Order");
-                Console.WriteLine("5. View Order Total");
-                Console.WriteLine("6. Apply Discount");
-                Console.WriteLine("7. Create Customer");
-                Console.WriteLine("8. View Customer");
-                Console.WriteLine("9. Exit");
-
-                Console.Write("Select an option: ");
+                Console.WriteLine();
+Console.WriteLine("========== Grocery Delivery System ==========");
+Console.WriteLine("1. Create a new order");
+Console.WriteLine("2. Add a product to the order");
+Console.WriteLine("3. Remove a product from the order");
+Console.WriteLine("4. View order details");
+Console.WriteLine("5. View order total");
+Console.WriteLine("6. Apply discount");
+Console.WriteLine("7. Add a new customer");
+Console.WriteLine("8. View customer details");
+Console.WriteLine("9. Exit");
+Console.Write("Please select an option: ");
 
                 string input = Console.ReadLine();
 
                 switch (input)
                 {
                     case "1":
-
-                        order = new Order(customer);
+                                                                                                                                                order = new Order(customer);
                         order.OrderView();
-                        Console.WriteLine("Order created successfully.");
-
+                        Console.WriteLine("The order was created successfully.");
                         break;
 
                     case "2":
-
                         if (order == null)
                         {
-                            Console.WriteLine("Create an order first.");
+                            Console.WriteLine("You must create an order before adding products.");
                             break;
                         }
 
-                        Console.Write("Enter product ID: ");
+                        Console.Write("Please enter the product ID: ");
                         string productInput = Console.ReadLine();
 
                         if (!int.TryParse(productInput, out int productId))
                         {
-                            Console.WriteLine("Invalid product ID.");
+                            Console.WriteLine("Invalid product ID. Please enter a valid number.");
                             break;
                         }
 
@@ -71,30 +68,27 @@ namespace GroceryDeliverySystem
 
                         if (product == null)
                         {
-                            Console.WriteLine("Product not found.");
+                            Console.WriteLine($"No product was found with ID {productId}.");
                             break;
                         }
 
                         order.AddItem(product, 2);
-
-                        Console.WriteLine($"{product.Name} added successfully.");
-
+                        Console.WriteLine($"The product '{product.Name}' was added to the order successfully.");
                         break;
 
                     case "3":
-
                         if (order == null)
                         {
-                            Console.WriteLine("Create an order first.");
+                            Console.WriteLine("You must create an order before removing products.");
                             break;
                         }
 
-                        Console.Write("Enter product ID to remove: ");
+                        Console.Write("Please enter the product ID to remove: ");
                         string removeProductInput = Console.ReadLine();
 
                         if (!int.TryParse(removeProductInput, out int removeProductId))
                         {
-                            Console.WriteLine("Invalid product ID.");
+                            Console.WriteLine("Invalid product ID. Please enter a valid number.");
                             break;
                         }
 
@@ -102,107 +96,93 @@ namespace GroceryDeliverySystem
 
                         if (productToRemove == null)
                         {
-                            Console.WriteLine("Product not found.");
+                            Console.WriteLine($"No product was found with ID {removeProductId}.");
                             break;
                         }
 
                         order.RemoveItem(productToRemove);
-
-                        Console.WriteLine($"{productToRemove.Name} removed successfully.");
-
+                        Console.WriteLine($"The product '{productToRemove.Name}' was removed from the order.");
                         break;
 
                     case "4":
-
                         if (order == null)
                         {
-                            Console.WriteLine("Create an order first.");
+                            Console.WriteLine("There is no active order to display.");
                             break;
                         }
 
                         order.OrderView();
-
                         break;
 
                     case "5":
-
                         if (order == null)
                         {
-                            Console.WriteLine("Create an order first.");
+                            Console.WriteLine("You must create an order before viewing its total.");
                             break;
                         }
 
                         order.TotalAmountCalculation();
-
                         break;
 
                     case "6":
-
                         if (order == null)
                         {
-                            Console.WriteLine("Create an order first.");
+                            Console.WriteLine("You must create an order before applying a discount.");
                             break;
                         }
 
-                        decimal discountedTotal =
-                            order.ApplyDiscount(order.TotalAmount);
+                        decimal discountedTotal = order.ApplyDiscount(order.TotalAmount);
 
-                        Console.WriteLine(
-                            $"Original Total: {order.TotalAmount}"
-                        );
-
-                        Console.WriteLine(
-                            $"Discounted Total: {discountedTotal}"
-                        );
-
+                        Console.WriteLine($"Original order total: {order.TotalAmount:0.##}");
+                        Console.WriteLine($"Total after discount: {discountedTotal:0.##}");
                         break;
 
                     case "7":
-                        Console.WriteLine("create an customer.");
-                        Console.Write("id number: ");
+                        Console.WriteLine();
+                        Console.WriteLine("========== Add New Customer ==========");
+
+                        Console.Write("Enter the customer ID: ");
                         string idInput = Console.ReadLine();
-                        int id;
-                        if (!int.TryParse(idInput, out id))
+
+                        if (!int.TryParse(idInput, out int id))
                         {
-                            Console.WriteLine("Invalid id number.");
+                            Console.WriteLine("Invalid customer ID. Please enter a valid number.");
                             break;
                         }
-                        Console.Write("name: ");
-                        string name = Console.ReadLine();
-                        Console.Write("phone: ");
-                        string phone = Console.ReadLine();
-                        Console.Write("adders: ");
-                        string address = Console.ReadLine();
-                        customerManager.AddCustomer(new Customer(id, name, phone, address));
-                        Console.WriteLine("Customer added successfully.");
-                        break;
-                    case "8":
 
-                        Console.Write("Enter customer ID to view: ");
+                        Console.Write("Enter the customer name: ");
+                        string name = Console.ReadLine();
+
+                        Console.Write("Enter the customer phone number: ");
+                        string phone = Console.ReadLine();
+
+                        Console.Write("Enter the customer address: ");
+                        string address = Console.ReadLine();
+
+                        customerManager.AddCustomer(new Customer(id, name, phone, address));
+                        Console.WriteLine("The customer was added successfully.");
+                        break;
+
+                    case "8":
+                        Console.Write("Please enter the customer ID: ");
                         string viewCustomerInput = Console.ReadLine();
 
                         if (!int.TryParse(viewCustomerInput, out int viewCustomerId))
                         {
-                            Console.WriteLine("Invalid customer ID.");
+                            Console.WriteLine("Invalid customer ID. Please enter a valid number.");
                             break;
                         }
 
                         customerManager.ViewCustomer(viewCustomerId);
-
                         break;
 
                     case "9":
-
                         exit = true;
-
-                        Console.WriteLine("Goodbye!");
-
+                        Console.WriteLine("Thank you for using the Grocery Delivery System. Goodbye!");
                         break;
 
                     default:
-
-                        Console.WriteLine("Invalid option.");
-
+                        Console.WriteLine("Invalid option. Please select a number from 1 to 9.");
                         break;
                 }
             }

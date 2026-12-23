@@ -80,6 +80,8 @@ namespace GroceryDeliverySystem
                 Console.WriteLine($"Product: {item.Product.Name}");
                 Console.WriteLine($"Quantity: {item.Quantity}");
                 Console.WriteLine($"Unit Price: {item.UnitPrice:0.##}");
+                Console.WriteLine($"Product: {item.Product.Id}");
+
                 Console.WriteLine($"Total: {item.Total:0.##}");
 
                 Console.WriteLine("-----------------------------------");
@@ -109,6 +111,7 @@ namespace GroceryDeliverySystem
                 return totalAmount; // No discount
             }
         }
+
 
     }
 }

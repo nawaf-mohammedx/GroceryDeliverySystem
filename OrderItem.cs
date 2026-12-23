@@ -21,5 +21,13 @@ namespace GroceryDeliverySystem
             Quantity = quantity;
             UnitPrice = product.Price;
         }
+        public void RemoveItemFromOrder(Order order)
+        {
+            if (order == null)
+            {
+                throw new ArgumentNullException(nameof(order), "Order cannot be null.");
+            }
+            order.RemoveItem(Product);
+        }
     }
 }

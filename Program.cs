@@ -20,6 +20,7 @@ namespace GroceryDeliverySystem
 
 
             Order order = null;
+          ;
 
             bool exit = false;
 
@@ -37,7 +38,8 @@ namespace GroceryDeliverySystem
                 Console.WriteLine("8. View customer details");
                 Console.WriteLine("9. Update a customer");
                 Console.WriteLine("10. Remove a customer");
-                Console.WriteLine("11. Exit");
+                Console.WriteLine("11. remove a RemoveItemFromOrder");
+                Console.WriteLine("12. Exit");
                 Console.Write("Please select an option: ");
 
                 string input = Console.ReadLine();
@@ -228,7 +230,32 @@ namespace GroceryDeliverySystem
                         customerManager.RemoveCustomer(customerToRemove);
                         Console.WriteLine("The customer was removed successfully.");
                         break;
-                    case "11":
+                        case "11":
+                        Console.Write("remov for orderitem ");
+                        if (order == null)
+                        {
+                            Console.WriteLine("You must create an order before removing products.");
+                            break;
+                        }
+                        order.OrderView();
+
+                        Console.Write("Please enter the product ID to remove from the order: ");
+                        string removeOrderItemInput = Console.ReadLine();
+                        if (!int.TryParse(removeOrderItemInput, out int removeOrderItemId))
+                        {
+                            Console.WriteLine("Invalid product ID. Please enter a valid number.");
+                            break;
+                        }
+                        Product orderItemProductToRemove = manager.GetProductById(removeOrderItemId);
+                        if (orderItemProductToRemove == null)
+                        {
+                            Console.WriteLine($"No product was found with ID {removeOrderItemId}.");
+                            break;
+                        }
+                        order.RemoveItem(orderItemProductToRemove);
+                        Console.WriteLine($"The product '{orderItemProductToRemove.Name}' was removed from the order.");
+                        break;
+                    case "12":
                         exit = true;
                         Console.WriteLine("Thank you for using the Grocery Delivery System. Goodbye!");
                         break;

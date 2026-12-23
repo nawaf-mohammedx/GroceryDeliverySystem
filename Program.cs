@@ -35,8 +35,9 @@ namespace GroceryDeliverySystem
                 Console.WriteLine("6. Apply discount");
                 Console.WriteLine("7. Add a new customer");
                 Console.WriteLine("8. View customer details");
-                Console.WriteLine("9  update for customer ");
-                Console.WriteLine("10. Exit");
+                Console.WriteLine("9. Update a customer");
+                Console.WriteLine("10. Remove a customer");
+                Console.WriteLine("11. Exit");
                 Console.Write("Please select an option: ");
 
                 string input = Console.ReadLine();
@@ -210,8 +211,24 @@ namespace GroceryDeliverySystem
                         }
                         Console.WriteLine("The customer details were updated successfully.");
                         break;
-
                     case "10":
+                        Console.Write("Please enter the customer ID to remove: ");
+                        string removeCustomerInput = Console.ReadLine();
+                        if (!int.TryParse(removeCustomerInput, out int removeCustomerId))
+                        {
+                            Console.WriteLine("Invalid customer ID. Please enter a valid number.");
+                            break;
+                        }
+                        Customer customerToRemove = customerManager.GetCustomerById(removeCustomerId);
+                        if (customerToRemove == null)
+                        {
+                            Console.WriteLine($"No customer was found with ID {removeCustomerId}.");
+                            break;
+                        }
+                        customerManager.RemoveCustomer(customerToRemove);
+                        Console.WriteLine("The customer was removed successfully.");
+                        break;
+                    case "11":
                         exit = true;
                         Console.WriteLine("Thank you for using the Grocery Delivery System. Goodbye!");
                         break;

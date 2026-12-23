@@ -26,17 +26,18 @@ namespace GroceryDeliverySystem
             while (!exit)
             {
                 Console.WriteLine();
-Console.WriteLine("========== Grocery Delivery System ==========");
-Console.WriteLine("1. Create a new order");
-Console.WriteLine("2. Add a product to the order");
-Console.WriteLine("3. Remove a product from the order");
-Console.WriteLine("4. View order details");
-Console.WriteLine("5. View order total");
-Console.WriteLine("6. Apply discount");
-Console.WriteLine("7. Add a new customer");
-Console.WriteLine("8. View customer details");
-Console.WriteLine("9. Exit");
-Console.Write("Please select an option: ");
+                Console.WriteLine("========== Grocery Delivery System ==========");
+                Console.WriteLine("1. Create a new order");
+                Console.WriteLine("2. Add a product to the order");
+                Console.WriteLine("3. Remove a product from the order");
+                Console.WriteLine("4. View order details");
+                Console.WriteLine("5. View order total");
+                Console.WriteLine("6. Apply discount");
+                Console.WriteLine("7. Add a new customer");
+                Console.WriteLine("8. View customer details");
+                Console.WriteLine("9  update for customer ");
+                Console.WriteLine("10. Exit");
+                Console.Write("Please select an option: ");
 
                 string input = Console.ReadLine();
 
@@ -175,8 +176,42 @@ Console.Write("Please select an option: ");
 
                         customerManager.ViewCustomer(viewCustomerId);
                         break;
+                     case "9":
+                        Console.Write("Please enter the customer ID to update: ");
+                        string updateCustomerInput = Console.ReadLine();
+                        if (!int.TryParse(updateCustomerInput, out int updateCustomerId))
+                        {
+                            Console.WriteLine("Invalid customer ID. Please enter a valid number.");
+                            break;
+                        }
+                        Customer existingCustomer = customerManager.GetCustomerById(updateCustomerId);
+                        if (existingCustomer == null)
+                        {
+                            Console.WriteLine($"No customer was found with ID {updateCustomerId}.");
+                            break;
+                        }
+                        Console.Write("Enter the new customer name (leave blank to keep current): ");
+                        string newName = Console.ReadLine();
+                        if (!string.IsNullOrWhiteSpace(newName))
+                        {
+                            existingCustomer.Name = newName;
+                        }
+                        Console.Write("Enter the new customer phone number (leave blank to keep current): ");
+                        string newPhone = Console.ReadLine();
+                        if (!string.IsNullOrWhiteSpace(newPhone))
+                        {
+                            existingCustomer.Phone = newPhone;
+                        }
+                        Console.Write("Enter the new customer address (leave blank to keep current): ");
+                        string newAddress = Console.ReadLine();
+                        if (!string.IsNullOrWhiteSpace(newAddress))
+                        {
+                            existingCustomer.Address = newAddress;
+                        }
+                        Console.WriteLine("The customer details were updated successfully.");
+                        break;
 
-                    case "9":
+                    case "10":
                         exit = true;
                         Console.WriteLine("Thank you for using the Grocery Delivery System. Goodbye!");
                         break;
